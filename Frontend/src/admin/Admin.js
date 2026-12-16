@@ -38,7 +38,7 @@ import {
 
 import ProductsTable from "./components/ProductsTable";
 import CustomersTable from "./components/CustomersTable";
-import OrdersTable from "./components/OrdersTable";
+import InquiriesTable from "./components/InquiriesTable";
 import CreateProductForm from "./components/CreateProductForm";
 import EditProductForm from "./components/EditProductForm";
 import AdminDashboard from "./components/AdminDashboard";
@@ -49,7 +49,7 @@ import { getOrders } from "../state/admin/order/Action";
 
 const menu = [
   { name: "Dashboard", path: "/admin", icon: LayoutDashboard },
-  { name: "Orders", path: "/admin/orders", icon: ShoppingBag },
+  { name: "Inquiries", path: "/admin/inquiries", icon: MessageCircle },
   { name: "Products", path: "/admin/products", icon: Package },
   { name: "Categories", path: "/admin/categories", icon: Tag },
   { name: "Customers", path: "/admin/customers", icon: Users },
@@ -361,7 +361,7 @@ const Admin = () => {
             <Route path="/" element={<AdminDashboard />} />
             <Route path="/products" element={<ProductsTable />} />
             <Route path="/customers" element={<CustomersTable />} />
-            <Route path="/orders" element={<OrdersTable />} />
+            <Route path="/inquiries" element={<InquiriesTable />} />
             <Route path="/product/create" element={<CreateProductForm />} />
             <Route path="/product/edit/:productId" element={<EditProductForm />} />
             <Route path="/categories" element={<CategoryManagement />} />
