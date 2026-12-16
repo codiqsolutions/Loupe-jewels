@@ -73,6 +73,7 @@ const CustomJewellerySection = () => {
     };
     openWhatsApp(bespokeProduct, {
       metalColor: `${formData.metalChoice} | Diamond Type: ${formData.diamondType}${formData.notes ? ` | Notes: ${formData.notes}` : ''}`,
+      source: 'Custom Jewellery',
     });
   };
 

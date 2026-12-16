@@ -92,6 +92,10 @@ app.use('/api/sparkle-videos', sparkleVideoRouter);
 const goldPriceRouter = require('./routes/goldPrice.route.js');
 app.use('/api/gold-price', goldPriceRouter);
 
+// WhatsApp Inquiries
+const inquiryRouter = require('./routes/inquiry.route.js');
+app.use('/api/inquiries', inquiryRouter);
+
 // Serve frontend static build if present (production / Hostinger unified deployment)
 const Product = require('./models/product.model.js');
 

@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Tooltip, IconButton, Box } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+import { trackWhatsAppInquiry } from '../../../utils/whatsapp';
 
 const WhatsAppContact = () => {
     const navigate = useNavigate();
@@ -47,6 +48,12 @@ const WhatsAppContact = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Chat on WhatsApp"
+                        onClick={() =>
+                            trackWhatsAppInquiry({
+                                source: 'Floating WhatsApp Button',
+                                message: "Hello Loupe Jewellery! I'm interested in your collections.",
+                            })
+                        }
                         sx={{
                             width: { xs: 50, sm: 65 },
                             height: { xs: 50, sm: 65 },

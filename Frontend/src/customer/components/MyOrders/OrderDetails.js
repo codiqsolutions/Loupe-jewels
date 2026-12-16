@@ -21,6 +21,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import RatingReviewForm from './RatingReviewForm';
 import { RRContext } from '../../../context/rrBox/rrContext';
 import { formatPriceINR } from '../../../utils/price';
+import { trackWhatsAppInquiry } from '../../../utils/whatsapp';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const OrderDetails = () => {
@@ -152,6 +153,12 @@ const OrderDetails = () => {
                             startIcon={<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WA" width="16" />}
                             onClick={() => {
                                 const message = `Hello Loupe Jeweller, I'd like to get the invoice for my order ${params.orderId?.toUpperCase()}.\n\nCustomer: ${firstName} ${lastName}\nProduct: ${orderItem?.product?.title}\nPrice: ₹${formatPriceINR(orderItem?.product?.discountedPrice)}\nMobile: ${mobile}`;
+                                trackWhatsAppInquiry({
+                                    source: 'Order Invoice',
+                                    product: orderItem?.product,
+                                    message,
+                                    guestInfo: { firstName, lastName, mobile },
+                                });
                                 window.open(`https://wa.me/919909109074?text=${encodeURIComponent(message)}`, '_blank');
                             }}
                             sx={{
