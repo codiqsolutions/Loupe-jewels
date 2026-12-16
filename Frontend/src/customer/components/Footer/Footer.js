@@ -1,6 +1,7 @@
 import { Grid } from '@mui/material'
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { trackWhatsAppInquiry } from '../../../utils/whatsapp'
 
 const Footer = () => {
     return (
@@ -118,6 +119,11 @@ const Footer = () => {
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             aria-label={social.label}
+                                            onClick={() => {
+                                                if (social.icon === 'fa-whatsapp') {
+                                                    trackWhatsAppInquiry({ source: 'Footer WhatsApp' });
+                                                }
+                                            }}
                                             className='text-lg hover:text-black transition-all hover:-translate-y-1'
                                         >
                                             <i className={`fa-brands ${social.icon}`}></i>

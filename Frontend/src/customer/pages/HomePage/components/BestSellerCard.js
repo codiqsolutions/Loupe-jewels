@@ -106,7 +106,7 @@ const BestSellerCard = ({ product, badge, showSwatches = false }) => {
                         sx={{ bgcolor: 'white', '&:hover': { bgcolor: '#25D366', color: 'white' }, transition: 'all 0.3s', boxShadow: '0 4px 14px rgba(0,0,0,0.1)', p: 1 }}
                         onClick={(e) => {
                             e.stopPropagation();
-                            openWhatsApp(product, { imageUrl: currentImage, metalColor: colorOptions[selectedColorIndex]?.colorName });
+                            openWhatsApp(product, { imageUrl: currentImage, metalColor: colorOptions[selectedColorIndex]?.colorName, source: 'Best Seller Card' });
                         }}
                     >
                         <MessageCircle size={14} />

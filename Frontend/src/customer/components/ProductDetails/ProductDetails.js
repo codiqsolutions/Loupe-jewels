@@ -10,7 +10,7 @@ import { findProductById } from "../../../state/product/Action";
 import HomeSectionCarousel from "../HomeSectionCarousel/HomeSectionCarousel";
 import { RRContext } from "../../../context/rrBox/rrContext";
 import RatingReviewForm from "../MyOrders/RatingReviewForm";
-import { formatPriceRange, openWhatsApp, buildWhatsAppUrl } from "../../../utils/whatsapp";
+import { formatPriceRange, openWhatsApp, buildWhatsAppUrl, trackWhatsAppInquiry } from "../../../utils/whatsapp";
 import {
   ChevronRight, ChevronDown, ChevronUp,
   ShieldCheck, Truck, RefreshCw, Gift,
@@ -887,6 +887,16 @@ export default function ProductDetails() {
                 href={whatsAppHrefWithMetal}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackWhatsAppInquiry({
+                    source: "Product Details",
+                    product,
+                    options: {
+                      metalColor: selectedMetal.label,
+                      imageUrl: activeImages?.[0]?.imageUrl,
+                    },
+                  })
+                }
                 sx={{
                   py: { xs: 1.6, sm: 2 },
                   px: { xs: 2, sm: 3 },
@@ -1291,6 +1301,12 @@ export default function ProductDetails() {
                   href={buildWhatsAppUrl(product)}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackWhatsAppInquiry({
+                      source: "Video Consultation",
+                      product,
+                    })
+                  }
                   sx={{
                     bgcolor: "#3c7399", color: "white", px: 4, py: 1.5, borderRadius: "12px",
                     fontWeight: 800, fontSize: "0.85rem", textTransform: "none",

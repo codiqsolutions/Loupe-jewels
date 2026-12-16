@@ -71,7 +71,8 @@ const PerfectSparkleSection = () => {
                 productCode: video._id ? video._id.slice(-6).toUpperCase() : null
             },
             {
-                videoUrl: video.videoUrl
+                videoUrl: video.videoUrl,
+                source: 'Sparkle Video'
             }
         );
     };

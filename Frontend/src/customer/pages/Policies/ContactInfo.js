@@ -1,9 +1,10 @@
-﻿import React from 'react';
+import React from 'react';
 import { Box, Typography, Container, Grid, Paper, IconButton } from '@mui/material';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import EmailIcon from '@mui/icons-material/Email';
 import PhoneIcon from '@mui/icons-material/Phone';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import { trackWhatsAppInquiry } from '../../../utils/whatsapp';
 
 const ContactInfo = () => {
   return (
@@ -68,7 +69,14 @@ const ContactInfo = () => {
               <a href="tel:+919909109074" style={{ display: 'block', color: '#3c7399', fontWeight: 600, textDecoration: 'none', marginBottom: '8px' }}>
                 +91 99091 09074
               </a>
-              <IconButton component="a" href="https://wa.me/919909109074" target="_blank" sx={{ color: '#25D366' }}>
+              <IconButton
+                component="a"
+                href="https://wa.me/919909109074"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppInquiry({ source: 'Contact Page WhatsApp' })}
+                sx={{ color: '#25D366' }}
+              >
                 <WhatsAppIcon />
               </IconButton>
             </Paper>

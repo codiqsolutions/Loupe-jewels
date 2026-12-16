@@ -5,6 +5,8 @@
  * to be hardcoded in components.
  */
 
+import { API_URL } from '../config/apiConfig';
+
 export const WHATSAPP_NUMBER =
   import.meta.env.VITE_WHATSAPP_NUMBER || '919909109074';
 
@@ -38,15 +40,9 @@ export function getProductImageUrl(product) {
 }
 
 /**
- * Builds a wa.me click-to-chat URL for a product inquiry.
- * Includes product name, product code, price, metal color, webpage link,
- * and direct product image reference link (enabling WhatsApp preview).
- *
- * @param {object} product  - product object from Redux/API
- * @param {object} options  - optional extra parameters (metalColor, imageUrl, pageUrl)
- * @returns {string}        - full WhatsApp URL
+ * Resolves message, product snapshot, and WhatsApp URL for a product inquiry.
  */
-export function buildWhatsAppUrl(product, options = {}) {
+function buildWhatsAppDetails(product, options = {}) {
   const name = product?.title || 'Bespoke Loupe Jewellery';
   const code = product?.productCode ? `Product Code: ${product.productCode}` : null;
   const priceRange = formatPriceRange(product?.minPrice, product?.maxPrice);
@@ -108,14 +104,97 @@ export function buildWhatsAppUrl(product, options = {}) {
 
   const message = lines.join('\n');
 
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  return {
+    url: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+    message,
+    productSnapshot: {
+      title: name,
+      productCode: product?.productCode || '',
+      priceText,
+      metalColor: options?.metalColor || '',
+      imageUrl: imageUrl || '',
+      videoUrl: videoUrl || '',
+      pageUrl: pageUrl || (typeof window !== 'undefined' ? window.location.href : ''),
+    },
+  };
 }
 
 /**
- * Opens WhatsApp in a new tab (works on mobile and desktop).
+ * Logs a WhatsApp inquiry to the backend so admins can view it under Orders -> Inquiries.
+ * Uses keepalive fetch so it completes reliably even if the browser switches to WhatsApp.
+ */
+export function trackWhatsAppInquiry({
+  source = 'Website WhatsApp',
+  product = null,
+  options = {},
+  message = '',
+  guestInfo = {},
+} = {}) {
+  try {
+    if (typeof window === 'undefined') return;
+
+    const details = product ? buildWhatsAppDetails(product, options) : null;
+    const jwt = localStorage.getItem('jwt');
+    const headers = { 'Content-Type': 'application/json' };
+    if (jwt) {
+      headers.Authorization = `Bearer ${jwt}`;
+    }
+
+    const payload = {
+      source,
+      productId: product?._id || product?.id || null,
+      productSnapshot: details
+        ? details.productSnapshot
+        : {
+            title: options?.title || '',
+            productCode: options?.productCode || '',
+            priceText: options?.priceText || '',
+            metalColor: options?.metalColor || '',
+            imageUrl: options?.imageUrl || '',
+            videoUrl: options?.videoUrl || '',
+            pageUrl: window.location.href,
+          },
+      message: message || details?.message || '',
+      pageUrl: window.location.href,
+      guestInfo,
+    };
+
+    fetch(`${API_URL}/api/inquiries`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(payload),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    // Non-blocking: never prevent WhatsApp from opening
+  }
+}
+
+/**
+ * Builds a wa.me click-to-chat URL for a product inquiry.
+ * Includes product name, product code, price, metal color, webpage link,
+ * and direct product image reference link (enabling WhatsApp preview).
+ *
+ * @param {object} product  - product object from Redux/API
+ * @param {object} options  - optional extra parameters (metalColor, imageUrl, pageUrl)
+ * @returns {string}        - full WhatsApp URL
+ */
+export function buildWhatsAppUrl(product, options = {}) {
+  return buildWhatsAppDetails(product, options).url;
+}
+
+/**
+ * Opens WhatsApp in a new tab (works on mobile and desktop) and logs the inquiry.
  */
 export function openWhatsApp(product, options = {}) {
   if (typeof window !== 'undefined') {
-    window.open(buildWhatsAppUrl(product, options), '_blank', 'noopener,noreferrer');
+    const details = buildWhatsAppDetails(product, options);
+    trackWhatsAppInquiry({
+      source: options?.source || 'Product Inquiry',
+      product,
+      options,
+      message: details.message,
+    });
+    window.open(details.url, '_blank', 'noopener,noreferrer');
   }
 }
