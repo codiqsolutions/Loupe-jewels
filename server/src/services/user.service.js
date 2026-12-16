@@ -4,8 +4,9 @@ const jwtProvider = require("../config/jwtProvider.js");
 
 const createUser = async (userData) => {
     try {
-        let { firstName, lastName, email, password, role } = userData;
+        let { firstName, lastName, email, password, role, mobile } = userData;
         email = (email || "").toLowerCase().trim();
+        mobile = mobile ? String(mobile).replace(/\D/g, "") : undefined;
 
         const isUserExist = await User.findOne({ email });
 
@@ -15,7 +16,7 @@ const createUser = async (userData) => {
 
         password = await bcrypt.hash(password, 10);
 
-        const user = await User.create({ firstName, lastName, email, password, role });
+        const user = await User.create({ firstName, lastName, email, password, role, mobile });
 
         console.log(user);
 

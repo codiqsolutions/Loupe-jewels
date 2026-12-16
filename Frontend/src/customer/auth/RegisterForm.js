@@ -35,6 +35,7 @@ const RegisterForm = ({ onRegisterSuccess }) => {
         firstName: "",
         lastName: "",
         email: "",
+        mobile: "",
         password: "",
     });
     const [submitBtnDisable, setSubmitBtnDisable] = useState(false);
@@ -61,6 +62,7 @@ const RegisterForm = ({ onRegisterSuccess }) => {
             nameForV(data.firstName) &&
             nameForV(data.lastName) &&
             emailForV(data.email) &&
+            mobileForV(data.mobile) &&
             passForV(data.password)
         ) {
             setErrMsg("");
@@ -70,6 +72,7 @@ const RegisterForm = ({ onRegisterSuccess }) => {
                 firstName: data.firstName,
                 lastName: data.lastName,
                 email: data.email,
+                mobile: data.mobile,
                 password: data.password,
             }
 
@@ -166,6 +169,14 @@ const RegisterForm = ({ onRegisterSuccess }) => {
         } else {
             return true;
         }
+    };
+
+    const mobileForV = (stringMobile) => {
+        if (!/^\d{10}$/.test(stringMobile)) {
+            setErrMsg("Please enter a valid 10 digit phone number");
+            return false;
+        }
+        return true;
     };
 
     const passForV = (stringPass) => {
@@ -266,6 +277,20 @@ const RegisterForm = ({ onRegisterSuccess }) => {
                                 fullWidth
                                 onChange={(e) => setData({ ...data, email: e.target.value })}
                                 autoComplete='email'
+                                required
+                            />
+                        </Grid>
+                        <Grid item xs={12}>
+                            <CssTextField
+                                id='mobile'
+                                name='mobile'
+                                label='Phone Number'
+                                type='tel'
+                                fullWidth
+                                value={data.mobile}
+                                onChange={(e) => setData({ ...data, mobile: e.target.value.replace(/\D/g, '').slice(0, 10) })}
+                                inputProps={{ inputMode: 'numeric', maxLength: 10 }}
+                                autoComplete='tel'
                                 required
                             />
                         </Grid>
