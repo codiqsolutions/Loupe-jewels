@@ -43,7 +43,6 @@ import CreateProductForm from "./components/CreateProductForm";
 import EditProductForm from "./components/EditProductForm";
 import AdminDashboard from "./components/AdminDashboard";
 import SparkleVideoManager from "./components/SparkleVideoManager";
-import GoldPriceBadge from "./components/GoldPriceBadge";
 import CategoryManagement from "./components/CategoryManagement";
 import { getOrders } from "../state/admin/order/Action";
 
@@ -282,9 +281,6 @@ const Admin = () => {
               <Calendar size={18} />
               <Typography sx={{ fontSize: '0.85rem', fontWeight: 600 }}>{currentDate}</Typography>
             </Box>
-
-            {/* Live Gold Price compact pill */}
-            <GoldPriceBadge />
 
             <IconButton onClick={handleOpenNotify} sx={{ bgcolor: '#f8fafc', p: 1.5 }}>
               <Badge badgeContent={recentOrders.length} color="primary" overlap="circular" sx={{ '& .MuiBadge-badge': { bgcolor: '#3c7399' } }}>
