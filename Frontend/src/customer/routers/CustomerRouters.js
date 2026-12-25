@@ -21,6 +21,8 @@ import ShippingPolicy from "../pages/Policies/ShippingPolicy";
 import TermsOfService from "../pages/Policies/TermsOfService";
 import ContactInfo from "../pages/Policies/ContactInfo";
 import AboutUs from "../pages/About/AboutUs";
+import DiamondsPage from "../pages/Diamonds/DiamondsPage";
+import DiamondDetailsPage from "../pages/Diamonds/DiamondDetailsPage";
 
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -155,6 +157,22 @@ const CustomerRouters = () => {
           element={
             <WithLayout showLayout={true}>
               <Product />
+            </WithLayout>
+          }
+        />
+        <Route
+          path="/diamonds"
+          element={
+            <WithLayout showLayout={true}>
+              <DiamondsPage />
+            </WithLayout>
+          }
+        />
+        <Route
+          path="/diamonds/:shapeSlug"
+          element={
+            <WithLayout showLayout={true}>
+              <DiamondDetailsPage />
             </WithLayout>
           }
         />

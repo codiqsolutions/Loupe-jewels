@@ -556,6 +556,30 @@ export default function Navigation() {
                     </div>
                   ))}
 
+                  <div className="border-b border-gray-50">
+                    <Link
+                      to="/diamonds"
+                      onClick={() => {
+                        setOpen(false);
+                        setExpandedCategory(null);
+                        setExpandedSection(null);
+                      }}
+                      className="flex items-center justify-between px-6 py-4 hover:bg-gray-50/50 transition-colors"
+                    >
+                      <Typography
+                        sx={{
+                          fontSize: '0.95rem',
+                          fontWeight: 700,
+                          fontFamily: "'Playfair Display', serif",
+                          color: '#3c7399',
+                          letterSpacing: 0.5
+                        }}
+                      >
+                        Diamonds
+                      </Typography>
+                    </Link>
+                  </div>
+
                   <div className="mt-8 px-6 py-4 mx-4 bg-[#f1f5f9] rounded-xl">
                     <Typography sx={{ fontSize: '0.8rem', fontWeight: 800, color: '#3c7399', mb: 1 }}>Concierge Service</Typography>
                     <Typography sx={{ fontSize: '0.7rem', color: '#64748b', mb: 2 }}>Need help finding the perfect gift?</Typography>
@@ -654,9 +678,9 @@ export default function Navigation() {
             
 
             {/* Center: Nav or Search */}
-            <div className="hidden lg:flex lg:flex-1 lg:items-center lg:justify-center px-10">
+            <div className="hidden lg:flex lg:flex-1 lg:items-center lg:justify-center px-4 xl:px-8">
               {!searchOpen ? (
-                <Popover.Group className="flex space-x-8">
+                <Popover.Group className="flex space-x-5 xl:space-x-7">
                   {activeNavigation.categories.map((category, index) => (
                     <Popover
                       key={`${category.name}-${index}`}
@@ -666,7 +690,7 @@ export default function Navigation() {
                     >
                       {({ close }) => (
                         <>
-                          <Popover.Button className={classNames(hoveredIndex === index ? "border-[#3c7399] font-black text-[#3c7399]" : "border-transparent text-[#3c7399] font-bold hover:text-[#2b5470]", "z-10 flex items-center text-[0.8rem] tracking-widest uppercase outline-none border-b-2 transition-all pb-1")}>
+                          <Popover.Button className={classNames(hoveredIndex === index ? "border-[#3c7399] font-black text-[#3c7399]" : "border-transparent text-[#3c7399] font-bold hover:text-[#2b5470]", "z-10 flex items-center text-[0.8rem] tracking-widest uppercase outline-none border-b-2 transition-all pb-1 whitespace-nowrap")}>
                             {category.name}
                           </Popover.Button>
                           <Transition
@@ -788,14 +812,20 @@ export default function Navigation() {
                     </Popover>
                   ))}
                   <Link
+                    to="/diamonds"
+                    className="z-10 flex items-center text-[0.8rem] tracking-widest uppercase outline-none border-b-2 border-transparent text-[#3c7399] font-bold hover:text-[#2b5470] transition-all pb-1 whitespace-nowrap"
+                  >
+                    Diamonds
+                  </Link>
+                  <Link
                     to="/about"
-                    className="z-10 flex items-center text-[0.8rem] tracking-widest uppercase outline-none border-b-2 border-transparent text-[#3c7399] font-bold hover:text-[#2b5470] transition-all pb-1"
+                    className="z-10 flex items-center text-[0.8rem] tracking-widest uppercase outline-none border-b-2 border-transparent text-[#3c7399] font-bold hover:text-[#2b5470] transition-all pb-1 whitespace-nowrap"
                   >
                     About Us
                   </Link>
                   <Link
                     to="/contact"
-                    className="z-10 flex items-center text-[0.8rem] tracking-widest uppercase outline-none border-b-2 border-transparent text-[#3c7399] font-bold hover:text-[#2b5470] transition-all pb-1"
+                    className="z-10 flex items-center text-[0.8rem] tracking-widest uppercase outline-none border-b-2 border-transparent text-[#3c7399] font-bold hover:text-[#2b5470] transition-all pb-1 whitespace-nowrap"
                   >
                     Contact
                   </Link>
@@ -826,92 +856,7 @@ export default function Navigation() {
             </div>
 
             {/* Right: Tools */}
-            <div className="flex items-center space-x-3 sm:space-x-6">
-
-              {/* Premium Country Selector */}
-              <div
-                className="hidden xl:flex items-center text-[#3c7399] text-[0.7rem] font-black cursor-pointer py-2 px-4 rounded-full hover:bg-[#3c7399]/10 transition-all border border-[#3c7399]/25 group"
-                onClick={handleCountryOpen}
-              >
-                <span className="mr-2.5 text-lg filter drop-shadow-sm">{selectedCountry.flag}</span>
-                <div className="flex flex-col items-start leading-tight">
-                  <span className="uppercase tracking-[0.15em] text-[#3c7399]/70 text-[0.6rem] font-bold">Shipping to</span>
-                  <span className="uppercase tracking-[0.1em] font-black text-[#3c7399]">{selectedCountry.name} ({selectedCountry.currency.split(' ')[1] || selectedCountry.currency.split(' ')[0]})</span>
-                </div>
-                <KeyboardArrowDownIcon sx={{ fontSize: 18, ml: 1, color: '#3c7399', opacity: 0.8, transition: 'transform 0.3s', transform: Boolean(countryAnchorEl) ? 'rotate(180deg)' : 'rotate(0deg)' }} />
-              </div>
-
-              <Menu
-                anchorEl={countryAnchorEl}
-                open={Boolean(countryAnchorEl)}
-                onClose={handleCountryClose}
-                elevation={0}
-                anchorOrigin={{
-                  vertical: 'bottom',
-                  horizontal: 'right',
-                }}
-                transformOrigin={{
-                  vertical: 'top',
-                  horizontal: 'right',
-                }}
-                PaperProps={{
-                  sx: {
-                    mt: 1.5,
-                    boxShadow: '0 20px 50px rgba(0,0,0,0.15)',
-                    borderRadius: '16px',
-                    minWidth: '240px',
-                    border: '1px solid #f1f5f9',
-                    p: 1
-                  }
-                }}
-              >
-                <Box sx={{ px: 2, py: 1.5, mb: 1 }}>
-                  <Typography sx={{ fontSize: '0.65rem', fontWeight: 900, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: 1.5 }}>
-                    Select Region & Currency
-                  </Typography>
-                </Box>
-
-                <MenuItem
-                  onClick={() => handleCountrySelect({ name: 'INDIA', code: 'IN', currency: 'INR ₹', flag: '🇮🇳' })}
-                  sx={{
-                    borderRadius: '10px',
-                    py: 1.5,
-                    mb: 0.5,
-                    bgcolor: selectedCountry.code === 'IN' ? '#f8fafc' : 'transparent',
-                    border: selectedCountry.code === 'IN' ? '1px solid #e2e8f0' : '1px solid transparent',
-                    '&:hover': { bgcolor: '#f1f5f9' }
-                  }}
-                >
-                  <span style={{ fontSize: '1.4rem', marginRight: '16px' }}>🇮🇳</span>
-                  <ListItemText
-                    primary="India"
-                    secondary="Indian Rupee (₹)"
-                    primaryTypographyProps={{ fontSize: '0.9rem', fontWeight: 700, color: '#1e293b' }}
-                    secondaryTypographyProps={{ fontSize: '0.75rem', color: '#64748b' }}
-                  />
-                  {selectedCountry.code === 'IN' && <div className="w-2 h-2 rounded-full bg-[#3c7399] ml-2" />}
-                </MenuItem>
-
-                <MenuItem
-                  onClick={() => handleCountrySelect({ name: 'USA', code: 'US', currency: 'USD $', flag: '🇺🇸' })}
-                  sx={{
-                    borderRadius: '10px',
-                    py: 1.5,
-                    bgcolor: selectedCountry.code === 'US' ? '#f8fafc' : 'transparent',
-                    border: selectedCountry.code === 'US' ? '1px solid #e2e8f0' : '1px solid transparent',
-                    '&:hover': { bgcolor: '#f1f5f9' }
-                  }}
-                >
-                  <span style={{ fontSize: '1.4rem', marginRight: '16px' }}>🇺🇸</span>
-                  <ListItemText
-                    primary="United States"
-                    secondary="US Dollar ($)"
-                    primaryTypographyProps={{ fontSize: '0.9rem', fontWeight: 700, color: '#1e293b' }}
-                    secondaryTypographyProps={{ fontSize: '0.75rem', color: '#64748b' }}
-                  />
-                  {selectedCountry.code === 'US' && <div className="w-2 h-2 rounded-full bg-[#3c7399] ml-2" />}
-                </MenuItem>
-              </Menu>
+            <div className="flex items-center space-x-2 sm:space-x-4">
 
               {/* Profile */}
               <div className="relative cursor-pointer">
@@ -1019,13 +964,6 @@ export default function Navigation() {
               {/* Search Toggle */}
               <IconButton onClick={() => setSearchOpen(!searchOpen)} sx={{ color: '#3c7399', p: 1, '&:hover': { bgcolor: 'rgba(60, 115, 153, 0.08)' } }}>
                 <SearchIcon sx={{ width: "24px", height: "24px" }} />
-              </IconButton>
-
-              {/* Cart */}
-              <IconButton onClick={() => setCartOpen(true)} sx={{ color: '#3c7399', p: 1, '&:hover': { bgcolor: 'rgba(60, 115, 153, 0.08)' } }}>
-                <Badge badgeContent={cart.cart?.totalItem} sx={{ '& .MuiBadge-badge': { backgroundColor: '#3c7399', color: 'white', fontWeight: 'bold' } }}>
-                  <AddShoppingCartIcon sx={{ width: "23px", height: "23px" }} />
-                </Badge>
               </IconButton>
 
             </div>

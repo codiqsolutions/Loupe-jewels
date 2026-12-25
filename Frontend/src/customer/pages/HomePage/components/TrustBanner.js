@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
-import { RefreshCcw, Gem, Truck } from 'lucide-react';
+import { RefreshCcw, Gem, Truck, ShieldCheck } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const features = [
@@ -13,6 +13,11 @@ const features = [
         icon: <Gem size={28} strokeWidth={1.5} />,
         title: 'Certified Diamond',
         desc: '100 % Lab certified IGI, SGL'
+    },
+    {
+        icon: <ShieldCheck size={28} strokeWidth={1.5} />,
+        title: 'Hallmarked Jewellery',
+        desc: '100% BIS Hallmarked & HUID Certified'
     },
     {
         icon: <Truck size={28} strokeWidth={1.5} />,
@@ -56,7 +61,7 @@ const TrustBanner = () => {
             <Box
                 sx={{
                     display: 'grid',
-                    gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', lg: '1fr 1fr 1fr' },
+                    gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', lg: 'repeat(4, 1fr)' },
                     gap: 3,
                     maxWidth: 1600,
                     mx: 'auto'
