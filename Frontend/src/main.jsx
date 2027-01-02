@@ -11,7 +11,7 @@ import { GoogleOAuthProvider } from '@react-oauth/google';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-    <BrowserRouter>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <GoogleOAuthProvider clientId="697454810183-ob2h3lgvbd3knup1thqssb9hj99eg11n.apps.googleusercontent.com">
             <Provider store={store}>
                 <ToastProvider>
